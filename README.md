@@ -142,6 +142,7 @@ python plots/restricted_study.py results/course-table.csv docs/figures/course --
 
 The validation figure uses the two epoch logs. The paired and agreement figures use [binned counts](results/density.json). To recreate those counts and check metrics from an authorized copy of the archive, run `python plots/prepare_density.py /path/to/results.zip`. To render a completed four-target study, run `python plots/restricted_study.py /path/to/measured_ablation.csv figures/`. Raw videos and dataset filenames are excluded from this repository.
 
+
 ## Source layout
 
 - [echomamba/](echomamba/) — VideoMamba backbone, datasets, evaluation, archived training and inference.
@@ -151,3 +152,5 @@ The validation figure uses the two epoch logs. The paired and agreement figures 
 - [plots/](plots/), [results/](results/) and [docs/](docs/) — reproducible plots, aggregate results and course deliverables.
 
 **Project team:** Aarush Gupta and Arjun Aggarwal · AI512, IIT Ropar. Project presentation images retain the original diagram credits.
+**Mentor** Sahil Sir
+**Faculty** Vandana Bharti Ma'am & Abhinav Sir
