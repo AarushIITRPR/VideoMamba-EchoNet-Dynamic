@@ -4,10 +4,7 @@
 web/node_modules
 web/dist
 runs
-docs/*
-!docs/figures/
-docs/figures/*
-!docs/figures/validation.png
+docs
 results
 notebooks
 artifacts/*

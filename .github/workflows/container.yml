@@ -1,0 +1,51 @@
+name: Build and verify inference image
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["api/**", "web/**", "echomamba/**", "models/**", "Dockerfile", "requirements.txt", ".github/workflows/container.yml"]
+permissions:
+  contents: read
+  packages: write
+jobs:
+  inference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the released model
+        run: python models/download.py
+      - name: Build CPU image
+        run: docker build -t echonet-ef .
+      - name: Serve UI and run the model through HTTP
+        run: |
+          docker run --name echo -d -p 127.0.0.1:8000:8000 echonet-ef
+          curl -fsS --retry 20 --retry-all-errors --retry-delay 2 http://localhost:8000/api/health
+          curl -fsS http://localhost:8000/ | grep -q 'EchoNet'
+          docker exec -i echo python - <<'PY'
+          import cv2, numpy as np, urllib.request, json, tempfile
+          from pathlib import Path
+          with tempfile.TemporaryDirectory() as tmp:
+              p=Path(tmp)/"sample.avi"
+              w=cv2.VideoWriter(str(p),cv2.VideoWriter_fourcc(*"MJPG"),25,(112,112))
+              assert w.isOpened()
+              for i in range(75):
+                  frame=np.zeros((112,112,3),np.uint8)
+                  cv2.circle(frame,(56,56),12+i%8,(180,180,180),2)
+                  w.write(frame)
+              w.release()
+              req=urllib.request.Request("http://127.0.0.1:8000/api/estimate",data=p.read_bytes(),headers={"Content-Type":"video/x-msvideo"})
+              out=json.load(urllib.request.urlopen(req,timeout=300))
+              assert out["frames"]==75 and out["start_frames"]==[0,6,12]
+              assert np.isfinite(out["ef"]) and np.isclose(out["ef"],np.mean(out["clip_ef"]))
+          PY
+      - name: Publish verified image
+        env:
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}"
+          printf '%s' "$REGISTRY_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker tag echonet-ef "$image:$GITHUB_SHA"
+          docker tag echonet-ef "$image:latest"
+          docker push "$image:$GITHUB_SHA"
+          docker push "$image:latest"

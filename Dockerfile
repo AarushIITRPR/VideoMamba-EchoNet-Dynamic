@@ -3,7 +3,6 @@ WORKDIR /ui
 COPY web/package*.json ./
 RUN npm ci
 COPY web/ ./
-COPY docs/figures/validation.png ./public/validation.png
 RUN npm run build
 
 FROM python:3.12-slim
