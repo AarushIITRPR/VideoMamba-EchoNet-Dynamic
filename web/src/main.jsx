@@ -133,13 +133,17 @@ function Evaluation() {
     <dl className="metrics">{[['7.79', 'Mean absolute error', 'EF points'], ['10.85', 'Root mean square error', 'EF points'], ['1,277', 'Held-out videos', 'Test split']].map(([value, name, unit]) =>
       <div key={name}><dt>{name}</dt><dd>{value}</dd><small>{unit}</small></div>
     )}</dl>
-    <details><summary>Validation by epoch</summary><img src="/validation.png" loading="lazy" alt="Validation mean absolute error per epoch for the full fine-tune and partial rank-4 LoRA run." /></details>
   </section>;
 }
 
 function App() {
-  return <div className="sheet"><Header /><main><div className="spread"><Workspace /><AnatomyPlate /></div><Evaluation /></main>
-    <footer>Research use only. This model has not been validated for clinical decisions.</footer></div>;
+  return <div className="sheet">
+    <Header />
+    <main>
+      <div className="spread"><Workspace /><AnatomyPlate /></div>
+      <Evaluation />
+    </main>
+  </div>;
 }
 
 createRoot(document.getElementById('root')).render(<App />);
