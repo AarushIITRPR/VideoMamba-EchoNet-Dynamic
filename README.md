@@ -10,6 +10,17 @@ Estimate left ventricular ejection fraction (EF) from an apical four-chamber ult
 
 ![The React workspace connected to the running EF model](docs/figures/workspace.png)
 
+### Use the prebuilt app
+
+Download the [Linux/amd64 Docker image](https://github.com/AarushIITRPR/VideoMamba-EchoNet-Dynamic/releases/download/v1.0.0/videomamba-echo-1.0.0-linux-amd64.tar.gz) from the release. The image includes the React interface, API, and full trained checkpoint. Use Docker Desktop in Linux-container mode on Windows, or Docker on x86-64 Linux. From the download directory:
+
+```sh
+docker load -i videomamba-echo-1.0.0-linux-amd64.tar.gz
+docker run --rm -p 127.0.0.1:8000:8000 videomamba-echo:1.0.0
+```
+
+### Build from source
+
 From the repository root, with Python 3 and Docker Compose installed:
 
 ```sh
