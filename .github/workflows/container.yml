@@ -20,6 +20,7 @@ jobs:
       - name: Serve UI and run the model through HTTP
         run: |
           docker run --name echo -d -p 127.0.0.1:8000:8000 echonet-ef
+          trap 'docker logs echo' EXIT
           curl -fsS --retry 20 --retry-all-errors --retry-delay 2 http://localhost:8000/api/health
           curl -fsS http://localhost:8000/ | grep -q 'EchoNet'
           docker exec -i echo python - <<'PY'

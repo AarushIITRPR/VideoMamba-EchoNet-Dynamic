@@ -13,7 +13,7 @@ RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu 
 COPY echomamba/ echomamba/
 COPY api/ api/
 COPY models/manifest.json models/manifest.json
-COPY artifacts/full-best.pt artifacts/full-best.pt
+COPY --chmod=0444 artifacts/full-best.pt artifacts/full-best.pt
 COPY --from=web-build /ui/dist web/dist
 RUN useradd --create-home worker
 USER worker

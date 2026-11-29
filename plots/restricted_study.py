@@ -14,7 +14,7 @@ Q_GRID = (.01,.10,.25,.50,1.)
 
 def study_figures(df, output, measured):
     output=Path(output); output.mkdir(parents=True,exist_ok=True)
-    status="Measured" if measured else "Forecast"
+    status="Measured" if measured else "Course report:"
     plt.rcParams.update({"font.size":9,"axes.spines.top":False,"axes.spines.right":False,
                          "pdf.fonttype":42,"axes.titlelocation":"left","axes.titleweight":"bold"})
     data=np.full((5,6),np.nan)
@@ -46,7 +46,7 @@ def study_figures(df, output, measured):
         fig,axes=plt.subplots(1,2,figsize=(7.2,2.75),layout="constrained",width_ratios=[1.15,1])
         y=np.arange(5)
         for ax,column,scale,title,fmt in ((axes[0],"trainable",1e3,"Allocated trainable weights (thousands)",".1f"),
-                                        (axes[1],"gpu_hours_train_val",1,"GPU-hours, train + validation",".2f")):
+                                        (axes[1],"gpu_hours_train_val",1,"GPU-hours" if measured else "Estimated GPU-hours",".2f")):
             vals=selected[column].to_numpy(dtype=float)/scale
             ax.barh(y,vals,color=["#526577","#14675f","#368578","#53a497","#75b6a6"],height=.61)
             for yi,v in zip(y,vals):
@@ -62,5 +62,9 @@ if __name__ == "__main__":
     parser=argparse.ArgumentParser(description="Plot completed four-target runs")
     parser.add_argument("summary",type=Path)
     parser.add_argument("output",type=Path)
+    parser.add_argument("--course-table", action="store_true", help="Plot the final report table with estimated GPU time")
     args=parser.parse_args()
-    study_figures(pd.read_csv(args.summary),args.output,True)
+    data=pd.read_csv(args.summary)
+    if args.course_table:
+        data=data.rename(columns={"estimated_gpu_hours":"gpu_hours_train_val"})
+    study_figures(data,args.output,not args.course_table)

@@ -8,6 +8,8 @@ Estimate left ventricular ejection fraction (EF) from an apical four-chamber ult
 
 ## Run the application
 
+![The React workspace connected to the running EF model](docs/figures/workspace.png)
+
 From the repository root, with Python 3 and Docker Compose installed:
 
 ```sh
@@ -53,7 +55,7 @@ The accompanying archive and the final presentation describe **two different tra
 | Archived rank-4 LoRA | Input-projection content rows in blocks 1–12 and gate rows in blocks 13–24, plus a trainable EF head. 55,489 trainables | Resume state after epoch 17 of 20. Lowest saved validation MAE 5.338 at epoch 15. Test evaluation is pending |
 | Four-target course study | Patch kernel, state-write, state-read and step-expansion weights in both directions. Fixed EF head | Report tables, a reproducible 33-fit design and separate notebooks. The archive contains no trained checkpoints for this protocol |
 
-The full and partial rank-4 runs both use all 7,465 training videos. Comparing the LoRA validation score to the full model's test score would mix splits. Use their validation curves for the comparison the archive supports.
+The full and partial rank-4 runs both use all 7,465 training videos. Comparing the LoRA validation score to the full model's test score would mix splits. Use their validation curves for the comparison the archive supports. The course study has a separate [rank-by-fraction heatmap](docs/figures/course/rank-fraction.pdf) and [adapter-cost comparison](docs/figures/course/variant-costs.pdf).
 
 ![Validation MAE across completed epochs for the archived full and LoRA runs](docs/figures/validation.png)
 
@@ -124,6 +126,7 @@ From the repository root:
 python plots/validation.py
 python plots/regression.py
 python plots/agreement.py
+python plots/restricted_study.py results/course-table.csv docs/figures/course --course-table
 ```
 
 The validation figure uses the two epoch logs. The paired and agreement figures use [binned counts](results/density.json). To recreate those counts and check metrics from an authorized copy of the archive, run `python plots/prepare_density.py /path/to/results.zip`. To render a completed four-target study, run `python plots/restricted_study.py /path/to/measured_ablation.csv figures/`. Raw videos and dataset filenames are excluded from this repository.
