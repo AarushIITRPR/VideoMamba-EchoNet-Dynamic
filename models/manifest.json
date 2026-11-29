@@ -1,0 +1,18 @@
+{
+  "full-best.pt": {
+    "bytes": 27831245,
+    "sha256": "1e0fe60762ad5b5b41489fa87a6ef82dccf494196d992a4cd0f33e935d7f5302"
+  },
+  "lora-r4-resume.pt": {
+    "bytes": 967554,
+    "sha256": "6b7efa5432144ce034950194abc19c3f626ed491307b44f09f2e62042777c723"
+  },
+  "videomamba_t16_k400_f32_res224.pth": {
+    "bytes": 28302922,
+    "sha256": "75497b63bfe10850fc2fd879256a2cf4a794c9527ffa472d7b93a3eb85468116"
+  },
+  "lora-r4-partial-merged.pt": {
+    "bytes": 27877369,
+    "sha256": "00574fdcdfebc893bf62838c4371aa343b3927919d9e9d791a87dd0f4ab01e4a"
+  }
+}

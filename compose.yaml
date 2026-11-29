@@ -1,0 +1,13 @@
+services:
+  echo:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      ECHO_THREADS: "2"
+    init: true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health', timeout=4)"]
+      interval: 30s
+      timeout: 8s
+      start_period: 30s

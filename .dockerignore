@@ -1,0 +1,14 @@
+.git
+**/__pycache__
+.venv
+web/node_modules
+web/dist
+runs
+docs/*
+!docs/figures/
+docs/figures/*
+!docs/figures/validation.png
+results
+notebooks
+artifacts/*
+!artifacts/full-best.pt

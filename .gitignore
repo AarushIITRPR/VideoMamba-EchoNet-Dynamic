@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.env
+artifacts/
+runs/
+node_modules/
+web/dist/
+*.pt
+*.pth
+.DS_Store
