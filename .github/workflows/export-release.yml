@@ -1,0 +1,39 @@
+name: Attach portable image to release
+on:
+  workflow_dispatch:
+    inputs:
+      image_commit:
+        description: Full commit SHA of the verified container build
+        required: true
+      release_tag:
+        description: Existing release tag
+        default: v1.0.0
+        required: true
+permissions:
+  packages: read
+  contents: write
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      IMAGE_COMMIT: ${{ inputs.image_commit }}
+      RELEASE_TAG: ${{ inputs.release_tag }}
+    steps:
+      - name: Export tested image and attach it to the release
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$IMAGE_COMMIT" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          source="ghcr.io/${GITHUB_REPOSITORY,,}:$IMAGE_COMMIT"
+          version="${RELEASE_TAG#v}"
+          archive="videomamba-echo-$version-linux-amd64.tar.gz"
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker pull "$source"
+          docker tag "$source" "videomamba-echo:$version"
+          docker save "videomamba-echo:$version" | gzip -1 > "$archive"
+          gzip -t "$archive"
+          sha256sum "$archive" > "$archive.sha256"
+          gh release upload "$RELEASE_TAG" "$archive" "$archive.sha256" --repo "$GITHUB_REPOSITORY"
